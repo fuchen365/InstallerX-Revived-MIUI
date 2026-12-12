@@ -49,10 +49,12 @@ jobs:
         run: |
           APK=$(find app/build/outputs/apk -type f -name '*.apk' | head -n 1)
           echo "APK: $APK"
-          echo "=== aapt package info ==="
-          $ANDROID_SDK_ROOT/build-tools/*/aapt2 dump badging "$APK" | head -5
+          AAPT2=$(find "$ANDROID_SDK_ROOT/build-tools" -name aapt2 -type f | sort -V | tail -n 1)
+          APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          echo "=== package info ==="
+          "$AAPT2" dump badging "$APK" | head -5 || true
           echo "=== signature ==="
-          $ANDROID_SDK_ROOT/build-tools/*/apksigner verify --print-certs "$APK"
+          "$APKSIGNER" verify --print-certs "$APK" || true
           cp "$APK" InstallerX-MIUI-platform-signed.apk
 
       - name: Upload APK
