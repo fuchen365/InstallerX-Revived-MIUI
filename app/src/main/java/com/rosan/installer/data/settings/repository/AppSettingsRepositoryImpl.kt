@@ -95,7 +95,7 @@ class AppSettingsRepositoryImpl(
             ),
             showMiuixUI = prefs[AppDataStore.UI_USE_MIUIX] ?: false,
             preferSystemIcon = prefs[AppDataStore.PREFER_SYSTEM_ICON_FOR_INSTALL] ?: false,
-            showLauncherIcon = prefs[AppDataStore.SHOW_LAUNCHER_ICON] ?: true,
+            showLauncherIcon = prefs[AppDataStore.SHOW_LAUNCHER_ICON] ?: false,
             userSetLSPosedActive = prefs[AppDataStore.USER_SET_LSPOSED_ACTIVE] ?: false,
             detectXposedModule = prefs[AppDataStore.DETECT_XPOSED_MODULE] ?: true,
             quickOpenLSPosed = prefs[AppDataStore.QUICK_OPEN_LSPOSED] ?: true,
