@@ -27,6 +27,7 @@
 - **默认隐藏图标**：`AndroidManifest.xml` 中 launcher `activity-alias` 设为 `android:enabled="false"`，并将 `showLauncherIcon` 默认值改为 `false`。桌面不显示图标，但仍可通过「系统设置 → 应用 → 应用安装器 → 打开设置」进入设置页。
 - **原版图标**：完全保留上游的自适应图标（`mipmap-anydpi/ic_launcher.xml` + drawable 前景/背景/单色），未使用父 fork 的 MIUI PNG 图标。
 - **签名**：使用 AOSP 公开的 platform 测试密钥签名，便于在同样使用该密钥签名的自定义 ROM 上获得平台权限。
+- **构建依赖适配**：上游最新代码使用托管在 GitHub Packages 的 miuix SNAPSHOT（需 `read:packages` 令牌才能拉取）；本 fork 将其改为 Maven Central 上的同系列稳定版 `0.9.5-rc06`，使公开 CI 无需令牌即可构建（已验证所需模块与 `MiuixIcons` API 均齐全）。
 
 > ⚠️ **注意**：AOSP 公开 platform 测试密钥只在同样用该密钥签名的系统（自建 / AOSP 类 ROM）上才有平台签名权限；真机 MIUI / HyperOS 使用小米自己的私钥，公开测试密钥在真机上无法获得系统签名权限。以系统包管理器包名替换安装器属于高风险操作，可能导致卡第二屏或无法开机，刷入前务必核对目标机型的真实包名、挂载路径与权限文件。
 
