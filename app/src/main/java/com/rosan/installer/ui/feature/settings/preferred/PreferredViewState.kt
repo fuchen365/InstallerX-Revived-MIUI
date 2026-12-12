@@ -7,7 +7,7 @@ data class PreferredViewState(
     val customizeAuthorizer: String = "",
     val adbVerifyEnabled: Boolean = true,
     val isIgnoringBatteryOptimizations: Boolean = false,
-    val showLauncherIcon: Boolean = true,
+    val showLauncherIcon: Boolean = false,
     val allowInternetAccess: Boolean = true,
     val hasUpdate: Boolean = false,
     val remoteVersion: String = "",

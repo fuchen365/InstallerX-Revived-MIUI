@@ -84,7 +84,7 @@
         <activity-alias
             android:name="com.rosan.installer.ui.activity.LauncherAlias"
             android:targetActivity="com.rosan.installer.ui.activity.SettingsActivity"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
